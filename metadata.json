@@ -1,0 +1,6 @@
+{
+  "name": "Báo cáo Thực tập: Tự động hóa Marketing LED bằng Make AI",
+  "description": "Báo cáo thực tập tốt nghiệp tương tác của sinh viên Phạm Tuyết Nhi (Đại học Hoa Sen) về đề tài Tự động hóa Marketing sản phẩm đèn LED bằng Make AI tại Công ty TNHH Thiết bị điện Ngọc Anh (LED Hiệp Tân).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
