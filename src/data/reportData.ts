@@ -538,11 +538,13 @@ export const EVALUATION_TABLE_5 = [
 ];
 
 export const REJECTION_TABLE_6 = [
-  { stt: 1, group: 'Thông tin sản phẩm chưa chính xác', symptom: 'Sai hoặc thiếu thông số, đặc điểm sản phẩm' },
-  { stt: 2, group: 'Giọng văn chưa phù hợp', symptom: 'Cách diễn đạt chưa tự nhiên hoặc chưa đúng định hướng thương hiệu' },
-  { stt: 3, group: 'Nội dung trùng lặp', symptom: 'Góc khai thác hoặc cách triển khai tương tự bài viết trước' },
-  { stt: 4, group: 'Nội dung chưa đáp ứng chủ đề', symptom: 'Thông tin chưa sát mục tiêu hoặc nhu cầu khách hàng' },
-  { stt: 5, group: 'Nguyên nhân khác', symptom: 'Các góp ý khác được ghi nhận trong Email' },
+  {
+    stt: 1,
+    group: 'Email không được phê duyệt không ghi rõ lý do',
+    count: 14,
+    codes: 'BV09, BV17, BV18, BV20–BV30',
+    note: 'Email phản hồi thể hiện kết quả từ chối nhưng không nêu cụ thể nguyên nhân.',
+  },
 ];
 
 export const GALLERY_ITEMS = [

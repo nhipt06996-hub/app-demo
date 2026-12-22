@@ -400,7 +400,7 @@ export const ResultsMetricsView: React.FC = () => (
       </div>
     </div>
 
-    {/* Bảng 6 - Rejection causes (3 columns matching uploaded image) */}
+    {/* Bảng 6 - Rejection causes (5 columns matching uploaded image) */}
     <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
       <div className="border-b border-slate-100 px-6 py-4">
         <h3 className="font-display text-base font-bold text-slate-900">
@@ -413,7 +413,9 @@ export const ResultsMetricsView: React.FC = () => (
             <tr>
               <th className="px-5 py-3 text-left font-semibold w-14">STT</th>
               <th className="px-5 py-3 text-left font-semibold">Nhóm nguyên nhân</th>
-              <th className="px-5 py-3 text-left font-semibold">Biểu hiện cần kiểm tra</th>
+              <th className="px-5 py-3 text-center font-semibold w-28">Số lượng</th>
+              <th className="px-5 py-3 text-left font-semibold">Mã bài viết</th>
+              <th className="px-5 py-3 text-left font-semibold">Ghi nhận</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
@@ -421,9 +423,19 @@ export const ResultsMetricsView: React.FC = () => (
               <tr key={row.stt} className="hover:bg-slate-50/70">
                 <td className="px-5 py-3 font-mono text-xs text-slate-500 tabular-nums">{row.stt}</td>
                 <td className="px-5 py-3 font-medium text-slate-900">{row.group}</td>
-                <td className="px-5 py-3 text-slate-600">{row.symptom}</td>
+                <td className="px-5 py-3 text-center font-mono font-semibold text-rose-700 tabular-nums">
+                  {row.count}
+                </td>
+                <td className="px-5 py-3 font-mono text-xs text-slate-700">{row.codes}</td>
+                <td className="px-5 py-3 text-slate-600">{row.note}</td>
               </tr>
             ))}
+            <tr className="bg-slate-50 font-semibold text-slate-900">
+              <td className="px-5 py-3" />
+              <td className="px-5 py-3">Tổng cộng</td>
+              <td className="px-5 py-3 text-center font-mono text-rose-700 tabular-nums">14</td>
+              <td className="px-5 py-3" colSpan={2} />
+            </tr>
           </tbody>
         </table>
       </div>
@@ -738,11 +750,22 @@ export const ProposalsView: React.FC<SectionProps> = ({ onZoom, onNavigate }) =>
 
 export const ConclusionView: React.FC<SectionProps> = ({ onNavigate }) => {
   const highlights = [
-    'Xây dựng quy trình Marketing tự động trên Make (Scenario 1 & Scenario 2).',
-    'Ứng dụng Gemini AI và Canva hỗ trợ tạo nội dung và thiết kế hình ảnh sản phẩm LED.',
-    'Thiết lập quy trình phê duyệt qua Email và tự động cập nhật trạng thái lên Google Sheets.',
-    'Hoàn thành 16 bài viết được phê duyệt và 16 hình ảnh minh họa (trên 30 bài thử nghiệm theo Bảng 5).',
-    'AI giúp tối ưu quy trình và giảm thao tác lặp lại, nhưng vẫn cần sự kiểm duyệt của con người.',
+    {
+      label: 'Mục tiêu 1 · Tạo bài tự động',
+      text: 'Xây dựng Scenario trên Make kết nối Google Sheets với Gemini AI để tiếp nhận kế hoạch, truy xuất sản phẩm, tham khảo lịch sử, tạo bài viết, lưu trữ và gửi Email chờ kiểm tra.',
+    },
+    {
+      label: 'Mục tiêu 2 · Thiết kế hình ảnh',
+      text: 'Kết hợp Gemini và Canva để thiết kế hình ảnh quảng bá phù hợp nội dung; hoàn thành 16 bài viết Marketing và 16 hình ảnh minh họa cho thương hiệu LED Hiệp Tân.',
+    },
+    {
+      label: 'Mục tiêu 3 · Phê duyệt qua Email',
+      text: 'Xây dựng Scenario tiếp nhận phản hồi Email, phân tích kết quả và cập nhật trạng thái Đã duyệt hoặc Từ chối trực tiếp trên Google Sheets trước khi đăng Facebook.',
+    },
+    {
+      label: 'Đánh giá chung',
+      text: 'Ba mục tiêu đề ra đều đã được triển khai thực tế. Dù vẫn cần con người kiểm tra nội dung và hình ảnh trước khi đăng tải, đề tài giúp hiểu rõ ứng dụng AI/tự động hóa và củng cố kiến thức Thương mại điện tử.',
+    },
   ];
 
   return (
@@ -759,19 +782,25 @@ export const ConclusionView: React.FC<SectionProps> = ({ onNavigate }) => {
             Tổng kết 15 tuần triển khai tại{' '}
             <span className="text-orange-600">LED Hiệp Tân</span>
           </h1>
+          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-600">
+            Thực hiện đề tài tại <strong>{PROJECT_INFO.company}</strong> — đạt được các kết quả gắn với 3 mục tiêu đề ra ban đầu:
+          </p>
 
-          <div className="mt-8 grid grid-cols-1 gap-3 md:grid-cols-2">
-            {highlights.map((text, idx) => (
+          <div className="mt-7 grid grid-cols-1 gap-3.5 md:grid-cols-2">
+            {highlights.map((item, idx) => (
               <div
-                key={text}
+                key={item.label}
                 className={`flex items-start gap-3 rounded-2xl border p-4 ${
-                  idx === 4
+                  idx === 3
                     ? 'md:col-span-2 border-orange-200 bg-orange-50/70'
                     : 'border-slate-200 bg-slate-50/70'
                 }`}
               >
                 <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-orange-600" />
-                <span className="text-sm leading-relaxed text-slate-800">{text}</span>
+                <div>
+                  <div className="text-xs font-bold text-navy-900">{item.label}</div>
+                  <p className="mt-1 text-sm leading-relaxed text-slate-700">{item.text}</p>
+                </div>
               </div>
             ))}
           </div>

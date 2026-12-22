@@ -49,7 +49,7 @@ export const SHEET_DOWNLOAD_URLS = {
   keHoach: '/assets/aistudio/K__HO_CH_B_I_VI_T_-_LED_HI_P_T_N_ea35c08e',
   khoSp: '/assets/aistudio/KHO_S_N_PH_M_-_LED_HI_P_T_N_4e816504',
   spChuDe: '/assets/aistudio/S_N_PH_M_THEO_CH_____-_LED_HI_P_T_N_d63e2daa',
-  lichSu: '/assets/aistudio/L_CH_S__B_I_VI_T_-_LED_HI_P_T_N_96930201',
+  lichSu: '/assets/aistudio/L_CH_S__B_I_VI_T_-_LED_HI_P_T_N_dbb0c2d2',
 };
 
 export const PRODUCT_CATALOG_URL = 'https://ledhieptan.com/san-pham.html';
