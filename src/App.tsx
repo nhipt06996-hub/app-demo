@@ -163,16 +163,16 @@ export default function App() {
   };
 
   const sidebarContent = (
-    <div className="flex h-full flex-col bg-navy-950 text-slate-200">
+    <div className="flex h-full flex-col bg-white text-slate-800">
       {/* Brand header */}
-      <div className="border-b border-white/10 px-4 py-4">
+      <div className="border-b border-slate-200 px-4 py-4">
         <div className="flex items-start justify-between gap-2">
           <button
             type="button"
             onClick={() => navigateTo('home')}
             className="flex min-w-0 flex-1 items-start gap-3 text-left focus-visible:outline-none"
           >
-            <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white p-1 shadow-sm">
+            <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white p-1 shadow-xs">
               <img
                 src="/assets/report/led-hiep-tan-logo.png"
                 alt="LED Hiệp Tân"
@@ -180,10 +180,10 @@ export default function App() {
               />
             </div>
             <div className="min-w-0">
-              <div className="font-display text-sm font-bold leading-snug text-white">
+              <div className="font-display text-sm font-bold leading-snug text-navy-900">
                 {PROJECT_INFO.appName}
               </div>
-              <p className="mt-1 text-[11px] leading-snug text-slate-400">
+              <p className="mt-1 text-[11px] leading-snug text-slate-600">
                 {PROJECT_INFO.title}
               </p>
             </div>
@@ -192,7 +192,7 @@ export default function App() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(false)}
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-400 hover:bg-white/10 hover:text-white lg:hidden"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900 lg:hidden"
             aria-label="Đóng menu"
           >
             <X className="h-4 w-4" />
@@ -217,7 +217,7 @@ export default function App() {
           };
           return (
             <div key={group.id}>
-              <div className="mb-1.5 flex items-center gap-1.5 px-2.5 text-[10px] font-bold tracking-wider text-slate-400 uppercase">
+              <div className="mb-1.5 flex items-center gap-1.5 px-2.5 text-[10px] font-bold tracking-wider text-slate-500 uppercase">
                 <span aria-hidden="true" className="text-xs leading-none">
                   {groupEmojiMap[group.id] ?? '•'}
                 </span>
@@ -233,13 +233,13 @@ export default function App() {
                       onClick={() => navigateTo(item.id)}
                       className={`flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-[13px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 ${
                         isActive
-                          ? 'bg-orange-500/15 font-semibold text-orange-300'
-                          : 'font-medium text-slate-300 hover:bg-white/5 hover:text-white'
+                          ? 'bg-orange-50 font-semibold text-orange-700'
+                          : 'font-medium text-slate-700 hover:bg-slate-100 hover:text-navy-900'
                       }`}
                     >
                       <span
                         className={`h-1.5 w-1.5 shrink-0 rounded-full ${
-                          isActive ? 'bg-orange-400' : 'bg-white/20'
+                          isActive ? 'bg-orange-500' : 'bg-slate-300'
                         }`}
                       />
                       <span className="truncate">{item.label}</span>
@@ -254,29 +254,29 @@ export default function App() {
       </nav>
 
       {/* Bottom restart action */}
-      <div className="border-t border-white/10 p-3">
+      <div className="border-t border-slate-200 p-3">
         <button
           type="button"
           onClick={() => navigateTo('home')}
-          className="flex w-full items-center justify-center gap-2 rounded-xl bg-orange-500 px-4 py-2.5 text-xs font-bold tracking-wide text-white uppercase transition-colors hover:bg-orange-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300"
+          className="flex w-full items-center justify-center gap-2 rounded-xl bg-orange-500 px-4 py-2.5 text-xs font-bold tracking-wide text-white uppercase transition-colors hover:bg-orange-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300"
         >
           <RotateCcw className="h-3.5 w-3.5" />
           Trình chiếu từ đầu
         </button>
-        <div className="mt-2.5 truncate text-center text-[10px] text-slate-400">
+        <div className="mt-2.5 truncate text-center text-[10px] text-slate-500">
           {PROJECT_INFO.student} · {PROJECT_INFO.university}
         </div>
       </div>
     </div>
   );
 
-  const isDarkSlide = activeId === 'home' || activeId === 'conclusion';
+  const isDarkSlide = false;
 
   return (
     <div className="flex h-screen w-full overflow-hidden bg-[#F5F7FB]">
       {/* Desktop fixed collapsible sidebar */}
       <aside
-        className={`hidden shrink-0 border-r border-navy-800 transition-all duration-200 lg:block ${
+        className={`hidden shrink-0 border-r border-slate-200 transition-all duration-200 lg:block ${
           sidebarOpen ? 'w-[272px]' : 'w-0 overflow-hidden border-r-0'
         }`}
       >

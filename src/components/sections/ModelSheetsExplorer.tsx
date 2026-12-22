@@ -71,7 +71,7 @@ const SHEET_META_MAP: Record<
     fileName: 'LICH_SU_BAI_VIET_LED_HIEP_TAN.csv',
     downloadUrl: SHEET_DOWNLOAD_URLS.lichSu,
     extraNote:
-      'Tệp dữ liệu gốc gồm 30 bài BV01–BV30 (16 ĐÃ DUYỆT, 3 KHÔNG DUYỆT, 11 BẢN NHÁP – CHƯA DUYỆT). Số lượng 16 bài đã duyệt khớp với Bảng 5 trong báo cáo gốc (16 duyệt / 14 chưa chấp thuận).',
+      'Tệp dữ liệu gốc gồm 30 bài BV01–BV30 (16 ĐÃ DUYỆT, 14 KHÔNG DUYỆT), khớp hoàn toàn với tổng kết Bảng 5 trong báo cáo (16 duyệt / 14 không được duyệt).',
   },
 };
 
@@ -365,10 +365,14 @@ export const ModelOverviewView: React.FC<SectionProps> = ({
                         value: 'KHÔNG DUYỆT',
                         label: `Không duyệt (${statusCounts.rejected})`,
                       },
-                      {
-                        value: 'BẢN NHÁP – CHƯA DUYỆT',
-                        label: `Bản nháp (${statusCounts.draft})`,
-                      },
+                      ...(statusCounts.draft > 0
+                        ? [
+                            {
+                              value: 'BẢN NHÁP – CHƯA DUYỆT',
+                              label: `Bản nháp (${statusCounts.draft})`,
+                            },
+                          ]
+                        : []),
                     ].map((chip) => {
                       const active = statusFilter === chip.value;
                       return (
@@ -655,10 +659,10 @@ export const ModelOverviewView: React.FC<SectionProps> = ({
           </button>
         </div>
         <ZoomableImage
-          src="/assets/report/diagram-make-overview.jpg"
+          src="/assets/aistudio/image_1cfc568a.png"
           alt="Sơ đồ quy trình tự động tạo bài viết với Make AI"
-          caption="Hình 19 – Sơ đồ quy trình tự động tạo bài viết với Make AI (tr. 32)"
-          aspectClass="aspect-[16/7]"
+          caption="Sơ đồ quy trình tự động tạo bài viết với Make AI"
+          aspectClass="aspect-[2/1]"
           onZoom={onZoom}
           bgClass="bg-white"
         />

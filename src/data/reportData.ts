@@ -86,7 +86,7 @@ export const PROJECT_INFO = {
   university: 'Trường Đại học Hoa Sen',
   faculty: 'Khoa Logistics – Thương mại Quốc tế',
   major: 'Thương mại điện tử',
-  semester: 'Học kỳ 2631, năm học 2025 – 2026',
+  semester: 'Học kỳ 2631, năm học 2026–2027',
   company: 'Công ty TNHH Thiết bị điện Ngọc Anh',
   companyIntl: 'NGOC ANH ELECTRICAL EQUIPMENT COMPANY LIMITED',
   brand: 'LED Hiệp Tân',
@@ -105,7 +105,7 @@ export const PROJECT_INFO = {
   duration: '15 tuần',
   period: '14/09/2026 – 26/12/2026',
   mentorCompany: 'Hồ Thị Phương Thùy',
-  mentorFaculty: 'Thầy Nguyễn Quang Minh',
+  mentorFaculty: 'ThS. Nguyễn Quang Minh',
   position: 'Thực tập sinh Marketing (thuộc Phòng Kinh doanh)',
 };
 
@@ -529,20 +529,20 @@ export const EVALUATION_TABLE_5 = [
   { stt: 1, metric: 'Xây dựng quy trình Marketing tự động bằng Make', result: 'Hoàn thành quy trình tạo bài viết bằng Gemini, lưu lịch sử và gửi email phê duyệt.', status: 'Đạt' },
   { stt: 2, metric: 'Số lượng bài viết được tạo', result: 'Gemini tạo 30 bài viết Marketing cho thương hiệu LED Hiệp Tân.', status: 'Đạt' },
   { stt: 3, metric: 'Số lượng bài viết được phê duyệt', result: '16/30 bài được công ty phê duyệt, đạt tỷ lệ 53,33%.', status: 'Đạt một phần' },
-  { stt: 4, metric: 'Số lượng bài viết không được phê duyệt', result: '14/30 bài không được phê duyệt, chiếm 46,67%.', status: 'Ghi nhận' },
+  { stt: 4, metric: 'Số lượng bài viết không được phê duyệt', result: '14/30 bài không được phê duyệt, chiếm 46,67%.', status: 'Chưa đạt' },
   { stt: 5, metric: 'Số lượng bài viết được đăng tải', result: '9/16 bài được duyệt đã đăng lên mạng xã hội, đạt tỷ lệ 56,25%.', status: 'Đạt một phần' },
-  { stt: 6, metric: 'Số bài đã duyệt nhưng chưa đăng', result: '7/16 bài đã được duyệt nhưng chưa đăng tải.', status: 'Ghi nhận' },
-  { stt: 7, metric: 'Thời gian / năng suất thực hiện bài viết', result: 'Phương pháp cũ: khoảng 1 bài/ngày. Sử dụng Make: có thể tạo khoảng 3 bài/ngày (gấp ~3 lần).', status: 'Ước tính' },
+  { stt: 6, metric: 'Số bài đã duyệt nhưng chưa đăng', result: '7/16 bài đã được duyệt nhưng chưa đăng tải.', status: 'Chưa đăng tải' },
+  { stt: 7, metric: 'Thời gian/năng suất thực hiện bài viết', result: 'Phương pháp cũ: khoảng 1 bài/ngày. Sử dụng Make: có thể tạo 3 bài/ngày, tăng năng suất gấp 3 lần.', status: 'Ước tính' },
   { stt: 8, metric: 'Số lần chỉnh sửa hình ảnh', result: 'Thực hiện 16 lần chỉnh sửa hình ảnh cho các bài viết.', status: 'Đạt' },
   { stt: 9, metric: 'Số lượng hình ảnh thiết kế', result: 'Hoàn thành 16 hình ảnh truyền thông sản phẩm đèn LED.', status: 'Đạt' },
 ];
 
 export const REJECTION_TABLE_6 = [
-  { stt: 1, group: 'Thông tin sản phẩm chưa chính xác', symptom: 'Sai hoặc thiếu thông số, đặc điểm sản phẩm', count: 'Chờ thống kê' },
-  { stt: 2, group: 'Giọng văn chưa phù hợp', symptom: 'Cách diễn đạt chưa tự nhiên hoặc chưa đúng định hướng thương hiệu', count: 'Chờ thống kê' },
-  { stt: 3, group: 'Nội dung trùng lặp', symptom: 'Góc khai thác hoặc cách triển khai tương tự bài viết trước', count: 'Chờ thống kê' },
-  { stt: 4, group: 'Nội dung chưa đáp ứng chủ đề', symptom: 'Thông tin chưa sát mục tiêu hoặc nhu cầu khách hàng', count: 'Chờ thống kê' },
-  { stt: 5, group: 'Nguyên nhân khác', symptom: 'Các góp ý khác được ghi nhận trong Email', count: 'Chờ thống kê' },
+  { stt: 1, group: 'Thông tin sản phẩm chưa chính xác', symptom: 'Sai hoặc thiếu thông số, đặc điểm sản phẩm' },
+  { stt: 2, group: 'Giọng văn chưa phù hợp', symptom: 'Cách diễn đạt chưa tự nhiên hoặc chưa đúng định hướng thương hiệu' },
+  { stt: 3, group: 'Nội dung trùng lặp', symptom: 'Góc khai thác hoặc cách triển khai tương tự bài viết trước' },
+  { stt: 4, group: 'Nội dung chưa đáp ứng chủ đề', symptom: 'Thông tin chưa sát mục tiêu hoặc nhu cầu khách hàng' },
+  { stt: 5, group: 'Nguyên nhân khác', symptom: 'Các góp ý khác được ghi nhận trong Email' },
 ];
 
 export const GALLERY_ITEMS = [
@@ -598,7 +598,7 @@ export const GALLERY_ITEMS = [
 
 export const APPROVAL_PIE_DATA = [
   { name: 'Đã phê duyệt', value: 16, pct: '53,33%', color: '#16A34A' },
-  { name: 'Chưa được chấp thuận', value: 14, pct: '46,67%', color: '#DC2626' },
+  { name: 'Không được duyệt', value: 14, pct: '46,67%', color: '#DC2626' },
 ];
 
 export const PUBLISH_STATUS_DATA = [

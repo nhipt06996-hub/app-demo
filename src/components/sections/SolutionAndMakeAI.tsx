@@ -7,12 +7,14 @@ import {
   FileSearch,
   GitFork,
   Mail,
+  Maximize2,
   Palette,
   Play,
   Settings2,
   Sparkles,
   Wrench,
   XCircle,
+  ZoomIn,
 } from 'lucide-react';
 import {
   SCENARIO_1_STEPS,
@@ -52,6 +54,7 @@ const getStepVisual = (cat: WorkflowStep['category']) => {
 
 export const WorkflowMakeView: React.FC<SectionProps> = ({ onZoom, onNavigate }) => {
   const [selectedStep, setSelectedStep] = useState<number>(7);
+  const [diagramMode, setDiagramMode] = useState<'split' | 'full'>('split');
   const current = SCENARIO_1_STEPS.find((s) => s.step === selectedStep) ?? SCENARIO_1_STEPS[0];
   const CurrentVisual = getStepVisual(current.category);
   const CurrentIcon = CurrentVisual.icon;
@@ -83,22 +86,119 @@ export const WorkflowMakeView: React.FC<SectionProps> = ({ onZoom, onNavigate })
         </div>
       </div>
 
-      {/* Real Make Scenario 1 screenshot */}
-      <div className="mb-6 rounded-2xl bg-navy-900 p-4 text-white sm:p-5">
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <div className="text-xs font-semibold text-orange-400 uppercase tracking-wider">
-            Ảnh chụp thực tế Scenario 1 trên nền tảng Make
+      {/* Real Make Scenario 1 screenshot — cropped & zoomable for projector readability */}
+      <div className="mb-6 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div className="text-xs font-bold tracking-wider text-orange-600 uppercase">
+              Ảnh chụp thực tế Scenario 1 trên nền tảng Make
+            </div>
+            <p className="mt-0.5 text-xs text-slate-500">
+              Đã cắt bỏ thanh menu thừa và phóng to cụm module để chữ rõ khi trình chiếu · Nhấn vào ảnh để xem bản gốc
+            </p>
           </div>
-          <span className="text-xs text-slate-300">Hình 34 (tr. 46) · Nhấn để phóng to</span>
+          <div className="flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-100 p-0.5">
+            <button
+              type="button"
+              onClick={() => setDiagramMode('split')}
+              className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
+                diagramMode === 'split'
+                  ? 'bg-white text-navy-900 shadow-xs'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              <ZoomIn className="h-3.5 w-3.5" />
+              Phóng to (2 cụm)
+            </button>
+            <button
+              type="button"
+              onClick={() => setDiagramMode('full')}
+              className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
+                diagramMode === 'full'
+                  ? 'bg-white text-navy-900 shadow-xs'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              <Maximize2 className="h-3.5 w-3.5" />
+              Toàn cảnh
+            </button>
+          </div>
         </div>
-        <ZoomableImage
-          src="/assets/aistudio/image_f6bf1669.png"
-          alt="Sơ đồ Scenario 1 thực tế trên Make: Quy trình tạo bài viết LED Hiệp Tân"
-          caption="Hình 34 – Sơ đồ quy trình tạo bài viết Facebook tự động bằng Make AI cho thương hiệu LED Hiệp Tân (Nguồn: Tự tổng hợp, 2026)"
-          aspectClass="aspect-[21/10]"
-          onZoom={onZoom}
-          bgClass="bg-white"
-        />
+
+        {diagramMode === 'split' ? (
+          <div className="space-y-3">
+            {/* Cluster 1: Steps 1–6 (Google Sheets -> Tools) */}
+            <button
+              type="button"
+              onClick={() =>
+                onZoom({
+                  src: '/assets/aistudio/image_dff1f47c.png',
+                  title: 'Hình 34 – Sơ đồ quy trình tạo bài viết Facebook tự động (Bản gốc 10 module)',
+                  caption: 'Quy trình tạo bài viết LED Hiệp Tân trên nền tảng Make (Nguồn: Tự tổng hợp, 2026)',
+                })
+              }
+              className="group block w-full overflow-hidden rounded-xl border border-slate-200 bg-white text-left transition-shadow hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500"
+              aria-label="Phóng to ảnh sơ đồ bước 1 đến 6"
+            >
+              <div className="flex items-center justify-between border-b border-slate-100 bg-slate-50 px-3 py-1.5 text-[11px]">
+                <span className="font-semibold text-slate-700">
+                  Cụm 1 · Bước 1–6: Google Sheets → Tools Text Aggregator (lấy kế hoạch, sản phẩm &amp; lịch sử)
+                </span>
+                <span className="inline-flex items-center gap-1 font-medium text-blue-700 group-hover:text-orange-600">
+                  <Maximize2 className="h-3 w-3" />
+                  Xem bản gốc
+                </span>
+              </div>
+              <div className="relative aspect-[4.2/1] w-full overflow-hidden bg-white">
+                <img
+                  src="/assets/aistudio/image_dff1f47c.png"
+                  alt="Phóng to cụm bước 1 đến 6 của Scenario 1 trên Make"
+                  className="pointer-events-none absolute bottom-0 left-0 h-auto w-[173%] max-w-none"
+                />
+              </div>
+            </button>
+
+            {/* Cluster 2: Steps 6–10 (Tools -> Gemini AI -> JSON -> Add a Row -> Gmail) */}
+            <button
+              type="button"
+              onClick={() =>
+                onZoom({
+                  src: '/assets/aistudio/image_dff1f47c.png',
+                  title: 'Hình 34 – Sơ đồ quy trình tạo bài viết Facebook tự động (Bản gốc 10 module)',
+                  caption: 'Quy trình tạo bài viết LED Hiệp Tân trên nền tảng Make (Nguồn: Tự tổng hợp, 2026)',
+                })
+              }
+              className="group block w-full overflow-hidden rounded-xl border border-slate-200 bg-white text-left transition-shadow hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500"
+              aria-label="Phóng to ảnh sơ đồ bước 6 đến 10"
+            >
+              <div className="flex items-center justify-between border-b border-slate-100 bg-slate-50 px-3 py-1.5 text-[11px]">
+                <span className="font-semibold text-slate-700">
+                  Cụm 2 · Bước 6–10: Tools → Gemini AI → Parse JSON → Google Sheets (Add a Row) → Gmail
+                </span>
+                <span className="inline-flex items-center gap-1 font-medium text-blue-700 group-hover:text-orange-600">
+                  <Maximize2 className="h-3 w-3" />
+                  Xem bản gốc
+                </span>
+              </div>
+              <div className="relative aspect-[3.8/1] w-full overflow-hidden bg-white">
+                <img
+                  src="/assets/aistudio/image_dff1f47c.png"
+                  alt="Phóng to cụm bước 6 đến 10 của Scenario 1 trên Make"
+                  className="pointer-events-none absolute right-0 bottom-0 h-auto w-[195%] max-w-none"
+                />
+              </div>
+            </button>
+          </div>
+        ) : (
+          <ZoomableImage
+            src="/assets/aistudio/image_dff1f47c.png"
+            alt="Sơ đồ Scenario 1 thực tế trên Make: Quy trình tạo bài viết LED Hiệp Tân"
+            caption="Hình 34 – Sơ đồ quy trình tạo bài viết Facebook tự động bằng Make AI cho thương hiệu LED Hiệp Tân (Nguồn: Tự tổng hợp, 2026)"
+            aspectClass="aspect-[3.25/1]"
+            onZoom={onZoom}
+            bgClass="bg-white"
+          />
+        )}
       </div>
 
       {/* Interactive 10-step flow map */}
@@ -182,9 +282,9 @@ export const WorkflowMakeView: React.FC<SectionProps> = ({ onZoom, onNavigate })
 
             {/* Extra Prompt & JSON context on steps 7 & 8 */}
             {current.step === 7 && (
-              <div className="mt-4 rounded-xl bg-navy-900 p-4 text-xs text-slate-200">
+              <div className="mt-4 rounded-xl border border-blue-200 bg-blue-50/70 p-4 text-xs text-slate-700">
                 <div className="mb-2 flex items-center justify-between">
-                  <span className="font-semibold text-orange-400">Tham khảo Prompt tối ưu</span>
+                  <span className="font-bold text-blue-900">Tham khảo Prompt tối ưu</span>
                   <button
                     type="button"
                     onClick={() =>
@@ -194,15 +294,15 @@ export const WorkflowMakeView: React.FC<SectionProps> = ({ onZoom, onNavigate })
                         caption: 'Nguồn: Tự tổng hợp từ báo cáo thực tập tốt nghiệp, 2026',
                       })
                     }
-                    className="text-[11px] font-medium text-sky-300 underline hover:text-sky-200"
+                    className="text-[11px] font-semibold text-orange-600 underline hover:text-orange-700"
                   >
                     Xem Hình 26 (Prompt)
                   </button>
                 </div>
-                <p className="text-slate-300 leading-relaxed">
+                <p className="leading-relaxed text-slate-700">
                   Prompt quy định rõ: đóng vai Content Marketing LED Hiệp Tân, chỉ dùng
                   dữ liệu sản phẩm đầu vào (không tự suy đoán), đối chiếu lịch sử để
-                  tránh trùng lặp, giữ cố định Hotline 08.9990.9992 & website ledhieptan.com.
+                  tránh trùng lặp, giữ cố định Hotline 08.9990.9992 &amp; website ledhieptan.com.
                 </p>
               </div>
             )}
@@ -235,10 +335,10 @@ export const WorkflowMakeView: React.FC<SectionProps> = ({ onZoom, onNavigate })
           <ZoomableImage
             src={current.image}
             alt={`Cấu hình Bước ${current.step} – ${current.tool} ${current.module}`}
-            caption={current.figLabel}
-            aspectClass="aspect-[16/11]"
+            caption={`${current.figLabel} · Nhấn vào ảnh để phóng to toàn màn hình`}
+            aspectClass="aspect-[4/3]"
             onZoom={onZoom}
-            bgClass="bg-slate-50"
+            bgClass="bg-white"
           />
         </div>
       </div>
@@ -253,6 +353,7 @@ export const WorkflowMakeView: React.FC<SectionProps> = ({ onZoom, onNavigate })
 export const WorkflowEmailView: React.FC<SectionProps> = ({ onZoom, onNavigate }) => {
   const [selectedStep, setSelectedStep] = useState<number>(4);
   const [branch, setBranch] = useState<'approved' | 'rejected'>('approved');
+  const [s2ZoomMode, setS2ZoomMode] = useState<'full' | 'router'>('full');
   const current = SCENARIO_2_STEPS.find((s) => s.step === selectedStep) ?? SCENARIO_2_STEPS[0];
 
   return (
@@ -263,22 +364,63 @@ export const WorkflowEmailView: React.FC<SectionProps> = ({ onZoom, onNavigate }
         lead="Scenario 2 tự động đọc phản hồi Email từ người phụ trách doanh nghiệp, trích xuất mã bài bằng Text Parser, phân luồng qua Router và cập nhật trạng thái trên Google Sheets."
       />
 
-      {/* Real Make Scenario 2 screenshot */}
-      <div className="mb-6 rounded-2xl bg-navy-900 p-4 text-white sm:p-5">
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <div className="text-xs font-semibold text-orange-400 uppercase tracking-wider">
-            Ảnh chụp thực tế Scenario 2 trên Make – Phê duyệt bài viết qua Email
+      {/* Real Make Scenario 2 screenshot — light projector card with zoom toggle */}
+      <div className="mb-6 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div className="text-xs font-bold tracking-wider text-orange-600 uppercase">
+              Ảnh chụp thực tế Scenario 2 trên Make – Phê duyệt bài viết qua Email
+            </div>
+            <p className="mt-0.5 text-xs text-slate-500">
+              Hình 35 (tr. 47) · Nhấn vào ảnh để phóng to toàn màn hình
+            </p>
           </div>
-          <span className="text-xs text-slate-300">Hình 35 (tr. 47)</span>
+          <div className="flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-100 p-0.5">
+            <button
+              type="button"
+              onClick={() => setS2ZoomMode('full')}
+              className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
+                s2ZoomMode === 'full'
+                  ? 'bg-white text-navy-900 shadow-xs'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              <Maximize2 className="h-3.5 w-3.5" />
+              Toàn cảnh
+            </button>
+            <button
+              type="button"
+              onClick={() => setS2ZoomMode('router')}
+              className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
+                s2ZoomMode === 'router'
+                  ? 'bg-white text-navy-900 shadow-xs'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              <ZoomIn className="h-3.5 w-3.5" />
+              Phóng to Router
+            </button>
+          </div>
         </div>
-        <ZoomableImage
-          src="/assets/report/make-scenario-2.jpg"
-          alt="Sơ đồ Scenario 2 tiếp nhận Email phản hồi và cập nhật trạng thái"
-          caption="Hình 35 – Sơ đồ quy trình tiếp nhận Email phản hồi và cập nhật trạng thái bài viết trên Make (Nguồn: Tự tổng hợp, 2026)"
-          aspectClass="aspect-[21/10]"
-          onZoom={onZoom}
-          bgClass="bg-white"
-        />
+        {s2ZoomMode === 'full' ? (
+          <ZoomableImage
+            src="/assets/report/make-scenario-2.jpg"
+            alt="Sơ đồ Scenario 2 tiếp nhận Email phản hồi và cập nhật trạng thái"
+            caption="Hình 35 – Sơ đồ quy trình tiếp nhận Email phản hồi và cập nhật trạng thái bài viết trên Make (Nguồn: Tự tổng hợp, 2026)"
+            aspectClass="aspect-[16/9]"
+            onZoom={onZoom}
+            bgClass="bg-white"
+          />
+        ) : (
+          <ZoomableImage
+            src="/assets/report/s2-step4-router.png"
+            alt="Phóng to nhánh Router phân luồng ĐÃ DUYỆT và TỪ CHỐI trên Make"
+            caption="Hình 39 – Phóng to phân luồng kết quả kiểm duyệt bằng Router và cập nhật Google Sheets (Nguồn: Tự tổng hợp, 2026)"
+            aspectClass="aspect-[16/10]"
+            onZoom={onZoom}
+            bgClass="bg-white"
+          />
+        )}
       </div>
 
       {/* Interactive 5-step + Router branching diagram */}

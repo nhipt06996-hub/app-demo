@@ -68,7 +68,7 @@ export const ResultsSummaryView: React.FC<SectionProps> = ({ onZoom }) => {
     { value: '15', unit: 'TUẦN', label: 'Thời gian thực tập', sub: '14/09 – 26/12/2026', dark: true },
     { value: '30', unit: 'BÀI', label: 'Bài viết thử nghiệm', sub: 'Tạo bởi Gemini AI', dark: false },
     { value: '16', unit: 'BÀI', label: 'Được phê duyệt', sub: '53,33% · Đã đăng 9 bài', accent: 'emerald' as const },
-    { value: '14', unit: 'BÀI', label: 'Chưa chấp thuận', sub: '46,67% tổng thử nghiệm', accent: 'rose' as const },
+    { value: '14', unit: 'BÀI', label: 'Không được duyệt', sub: '46,67% tổng thử nghiệm', accent: 'rose' as const },
     { value: '16', unit: 'HÌNH', label: 'Hình ảnh hoàn thành', sub: '16 lượt chỉnh sửa Canva', accent: 'orange' as const },
   ];
 
@@ -357,7 +357,7 @@ export const ResultsMetricsView: React.FC = () => (
     <div className="mb-6 overflow-hidden rounded-2xl border border-slate-200 bg-white">
       <div className="border-b border-slate-100 px-6 py-4">
         <h3 className="font-display text-base font-bold text-slate-900">
-          Bảng 5 – Tổng hợp đánh giá kết quả thực hiện (9 tiêu chí)
+          Bảng 5 – Đánh giá kết quả thực hiện
         </h3>
       </div>
       <div className="overflow-x-auto">
@@ -385,7 +385,9 @@ export const ResultsMetricsView: React.FC = () => (
                         ? 'text-amber-700'
                         : row.status === 'Đạt một phần'
                         ? 'text-blue-700'
-                        : 'text-slate-600'
+                        : row.status === 'Chưa đạt'
+                        ? 'text-rose-700'
+                        : 'text-orange-700'
                     }`}
                   >
                     {row.status}
@@ -398,15 +400,12 @@ export const ResultsMetricsView: React.FC = () => (
       </div>
     </div>
 
-    {/* Bảng 6 - Rejection causes (transparent "Chờ thống kê") */}
+    {/* Bảng 6 - Rejection causes (3 columns matching uploaded image) */}
     <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
       <div className="border-b border-slate-100 px-6 py-4">
         <h3 className="font-display text-base font-bold text-slate-900">
-          Bảng 6 – Nhóm nguyên nhân 14 bài viết chưa được phê duyệt
+          Bảng 6 – Tổng hợp nguyên nhân bài viết không được phê duyệt
         </h3>
-        <p className="mt-0.5 text-xs text-slate-500">
-          Giữ nguyên trạng thái “Chờ thống kê” như trong báo cáo gốc (chưa phân tách số lượng chi tiết từng nhóm)
-        </p>
       </div>
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
@@ -415,33 +414,23 @@ export const ResultsMetricsView: React.FC = () => (
               <th className="px-5 py-3 text-left font-semibold w-14">STT</th>
               <th className="px-5 py-3 text-left font-semibold">Nhóm nguyên nhân</th>
               <th className="px-5 py-3 text-left font-semibold">Biểu hiện cần kiểm tra</th>
-              <th className="px-5 py-3 text-right font-semibold w-36">Số lượng</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
             {REJECTION_TABLE_6.map((row) => (
-              <tr key={row.stt}>
+              <tr key={row.stt} className="hover:bg-slate-50/70">
                 <td className="px-5 py-3 font-mono text-xs text-slate-500 tabular-nums">{row.stt}</td>
                 <td className="px-5 py-3 font-medium text-slate-900">{row.group}</td>
                 <td className="px-5 py-3 text-slate-600">{row.symptom}</td>
-                <td className="px-5 py-3 text-right text-xs font-medium text-slate-500">
-                  {row.count}
-                </td>
               </tr>
             ))}
-            <tr className="bg-slate-50 font-semibold text-slate-900">
-              <td colSpan={3} className="px-5 py-3 text-right">
-                Tổng số bài bị từ chối
-              </td>
-              <td className="px-5 py-3 text-right font-mono text-rose-600 tabular-nums">14</td>
-            </tr>
           </tbody>
         </table>
       </div>
     </div>
 
     <div className="mt-5 rounded-xl border border-blue-200/80 bg-blue-50/70 px-4 py-3 text-xs leading-relaxed text-blue-950">
-      <strong>Ghi chú đối chiếu dữ liệu gốc:</strong> Bảng 5 trong báo cáo chính thức tổng kết <strong>30 bài thử nghiệm</strong> (16 bài được duyệt / 53,33%, 14 bài chưa chấp thuận / 46,67%, 16 hình ảnh). Tệp <em>LỊCH SỬ BÀI VIẾT - LED HIỆP TÂN</em> mới nhất đính kèm lưu <strong>{SHEETS_DATA.lichSu.length} bài (BV01–BV30)</strong> gồm <strong>16 bài “ĐÃ DUYỆT”</strong>, <strong>3 bài “KHÔNG DUYỆT”</strong> và <strong>11 bài “BẢN NHÁP – CHƯA DUYỆT”</strong> (tổng 14 bài chưa duyệt).
+      <strong>Ghi chú đối chiếu dữ liệu gốc:</strong> Bảng 5 trong báo cáo chính thức tổng kết <strong>30 bài thử nghiệm</strong> (16 bài được duyệt / 53,33%, 14 bài không được duyệt / 46,67%, 16 hình ảnh). Tệp <em>LỊCH SỬ BÀI VIẾT - LED HIỆP TÂN</em> đính kèm lưu đầy đủ <strong>{SHEETS_DATA.lichSu.length} bài (BV01–BV30)</strong> gồm <strong>16 bài “ĐÃ DUYỆT”</strong> và <strong>14 bài “KHÔNG DUYỆT”</strong> — khớp hoàn toàn với số liệu báo cáo.
     </div>
 
     <SourceCaption>
@@ -475,8 +464,8 @@ export const FeedbackView: React.FC<SectionProps> = ({ onZoom }) => (
             <MessageSquareText className="h-4 w-4" />
             Ghi nhận nhận xét của đơn vị thực tập
           </div>
-          <blockquote className="mt-3 font-display text-xl font-bold leading-snug text-white">
-            “Quá trình thực tập tốt.”
+          <blockquote className="mt-3 font-display text-base font-semibold leading-relaxed text-white sm:text-[17px]">
+            “Quá trình thực tập tốt, áp dụng quy trình giúp được công ty tiết kiệm được nhiều thời gian trong quá trình tạo bài viết, phù hợp với nhu cầu thực tế của công ty.”
           </blockquote>
           <div className="mt-3 text-xs text-slate-300">
             {PROJECT_INFO.mentorCompany} · {PROJECT_INFO.company} (Ký xác nhận ngày 21/12/2026, tr. iv)
@@ -757,62 +746,67 @@ export const ConclusionView: React.FC<SectionProps> = ({ onNavigate }) => {
   ];
 
   return (
-    <div className="led-matrix-bg relative -m-5 flex min-h-[calc(100vh-3.75rem)] flex-col justify-center overflow-hidden p-6 text-white sm:-m-8 sm:p-10 lg:p-14">
-      <div className="led-beam-line absolute top-0 left-0 right-0 h-[2px] opacity-80" />
+    <div className="mx-auto max-w-5xl">
+      <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10 lg:p-12">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(59,130,246,0.08),_transparent_55%),radial-gradient(ellipse_at_bottom_left,_rgba(249,115,22,0.07),_transparent_50%)]" />
+        <div className="pointer-events-none absolute top-0 right-0 left-0 h-1 bg-gradient-to-r from-navy-900 via-blue-600 to-orange-500" />
 
-      <div className="relative z-10 mx-auto w-full max-w-5xl">
-        <div className="mb-3 text-xs font-semibold tracking-wider text-orange-400 uppercase">
-          Kết luận báo cáo thực tập tốt nghiệp
-        </div>
-        <h1 className="font-display text-3xl font-extrabold tracking-tight sm:text-5xl [text-wrap:balance]">
-          Tổng kết 15 tuần triển khai tại{' '}
-          <span className="text-orange-400">LED Hiệp Tân</span>
-        </h1>
-
-        <div className="mt-8 grid grid-cols-1 gap-3 md:grid-cols-2">
-          {highlights.map((text, idx) => (
-            <div
-              key={text}
-              className={`flex items-start gap-3 rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-sm ${
-                idx === 4 ? 'md:col-span-2 border-orange-400/30 bg-orange-500/10' : ''
-              }`}
-            >
-              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-orange-400" />
-              <span className="text-sm leading-relaxed text-slate-100">{text}</span>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-12 rounded-3xl border border-white/15 bg-white/5 px-6 py-10 text-center backdrop-blur-sm">
-          <div className="font-display text-3xl font-extrabold tracking-wide text-white sm:text-5xl">
-            XIN CHÂN THÀNH <span className="text-orange-400">CẢM ƠN!</span>
+        <div className="relative z-10">
+          <div className="mb-3 text-xs font-bold tracking-wider text-orange-600 uppercase">
+            Kết luận báo cáo thực tập tốt nghiệp
           </div>
-          <p className="mt-4 text-sm font-semibold text-white">
-            {PROJECT_INFO.appName}
-          </p>
-          <p className="mt-1 text-xs text-slate-300">
-            MSSV: {PROJECT_INFO.studentId} · {PROJECT_INFO.university} · {PROJECT_INFO.major}
-          </p>
-          <p className="mt-1 text-xs text-slate-400">
-            GVHD: {PROJECT_INFO.mentorFaculty} · Doanh nghiệp hướng dẫn: {PROJECT_INFO.mentorCompany} ({PROJECT_INFO.company})
-          </p>
+          <h1 className="font-display text-3xl font-extrabold tracking-tight text-navy-900 sm:text-5xl [text-wrap:balance]">
+            Tổng kết 15 tuần triển khai tại{' '}
+            <span className="text-orange-600">LED Hiệp Tân</span>
+          </h1>
 
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
-            <button
-              type="button"
-              onClick={() => onNavigate('home')}
-              className="inline-flex items-center gap-2 rounded-xl bg-orange-500 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-orange-400"
-            >
-              <RotateCcw className="h-4 w-4" />
-              Trình chiếu từ đầu
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('references')}
-              className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/5 px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-white/10"
-            >
-              Xem Nguồn &amp; Tài liệu tham khảo
-            </button>
+          <div className="mt-8 grid grid-cols-1 gap-3 md:grid-cols-2">
+            {highlights.map((text, idx) => (
+              <div
+                key={text}
+                className={`flex items-start gap-3 rounded-2xl border p-4 ${
+                  idx === 4
+                    ? 'md:col-span-2 border-orange-200 bg-orange-50/70'
+                    : 'border-slate-200 bg-slate-50/70'
+                }`}
+              >
+                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-orange-600" />
+                <span className="text-sm leading-relaxed text-slate-800">{text}</span>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-10 rounded-3xl border border-slate-200 bg-slate-50/80 px-6 py-10 text-center">
+            <div className="font-display text-3xl font-extrabold tracking-wide text-navy-900 sm:text-5xl">
+              XIN CHÂN THÀNH <span className="text-orange-600">CẢM ƠN!</span>
+            </div>
+            <p className="mt-4 text-sm font-bold text-slate-900">
+              {PROJECT_INFO.appName}
+            </p>
+            <p className="mt-1 text-xs text-slate-600">
+              MSSV: {PROJECT_INFO.studentId} · {PROJECT_INFO.university} · {PROJECT_INFO.major} ({PROJECT_INFO.semester})
+            </p>
+            <p className="mt-1 text-xs text-slate-600">
+              GVHD: {PROJECT_INFO.mentorFaculty} · Doanh nghiệp hướng dẫn: {PROJECT_INFO.mentorCompany} ({PROJECT_INFO.company})
+            </p>
+
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
+              <button
+                type="button"
+                onClick={() => onNavigate('home')}
+                className="inline-flex items-center gap-2 rounded-xl bg-orange-500 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-orange-600"
+              >
+                <RotateCcw className="h-4 w-4" />
+                Trình chiếu từ đầu
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('references')}
+                className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-navy-900 transition-colors hover:bg-slate-100"
+              >
+                Xem Nguồn &amp; Tài liệu tham khảo
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -845,7 +839,7 @@ export const ReferencesView: React.FC = () => {
     },
     {
       name: 'LỊCH SỬ BÀI VIẾT - LED HIỆP TÂN',
-      rows: `${SHEETS_DATA.lichSu.length} bài (16 đã duyệt · 3 không duyệt · 11 bản nháp)`,
+      rows: `${SHEETS_DATA.lichSu.length} bài (16 đã duyệt · 14 không duyệt)`,
       desc: 'Toàn bộ tiêu đề, góc khai thác, nội dung bài viết BV01–BV30 và trạng thái kiểm duyệt.',
       url: SHEET_DOWNLOAD_URLS.lichSu,
       fileName: 'LICH_SU_BAI_VIET_LED_HIEP_TAN.csv',

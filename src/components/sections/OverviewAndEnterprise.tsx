@@ -47,137 +47,141 @@ interface SectionProps {
 }
 
 export const HomeView: React.FC<SectionProps> = ({ onNavigate, onZoom }) => (
-  <div className="led-matrix-bg relative -m-5 min-h-[calc(100vh-3.75rem)] overflow-hidden p-6 text-white sm:-m-8 sm:p-10 lg:p-14">
-    <div className="led-beam-line absolute top-0 left-0 right-0 h-[2px] opacity-80" />
+  <div className="mx-auto max-w-6xl">
+    <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10 lg:p-12">
+      {/* Subtle bright ambient tint for depth on projectors */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(59,130,246,0.08),_transparent_55%),radial-gradient(ellipse_at_bottom_left,_rgba(249,115,22,0.07),_transparent_50%)]" />
+      <div className="pointer-events-none absolute top-0 right-0 left-0 h-1 bg-gradient-to-r from-navy-900 via-blue-600 to-orange-500" />
 
-    <div className="relative z-10 mx-auto flex max-w-6xl flex-col gap-10">
-      {/* Institutional logos */}
-      <div className="flex flex-wrap items-center justify-between gap-6 border-b border-white/10 pb-6">
-        <div className="flex items-center gap-4">
-          <div className="rounded-xl bg-white px-3.5 py-2 shadow-sm">
-            <img
-              src="/assets/report/hsu-logo.png"
-              alt="Logo Trường Đại học Hoa Sen"
-              className="h-9 w-auto object-contain sm:h-10"
-            />
-          </div>
-          <div className="hidden h-8 w-px bg-white/15 sm:block" />
-          <div className="rounded-xl bg-white px-3.5 py-1.5 shadow-sm">
-            <img
-              src="/assets/report/led-hiep-tan-logo.png"
-              alt="Logo thương hiệu LED Hiệp Tân"
-              className="h-9 w-auto object-contain sm:h-10"
-            />
-          </div>
-        </div>
-        <div className="text-xs font-medium text-slate-300">
-          {PROJECT_INFO.university} · {PROJECT_INFO.faculty}
-        </div>
-      </div>
-
-      {/* Main split hero */}
-      <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12">
-        <div className="flex flex-col justify-between gap-8 lg:col-span-7">
-          <div>
-            <p className="text-xs font-semibold tracking-wider text-orange-400 uppercase">
-              Ngành {PROJECT_INFO.major} · {PROJECT_INFO.semester}
-            </p>
-            <h1 className="mt-4 font-display text-4xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl">
-              {PROJECT_INFO.appName}
-            </h1>
-            <h2 className="mt-4 font-display text-xl font-semibold leading-snug text-sky-200 sm:text-2xl [text-wrap:balance]">
-              {PROJECT_INFO.title}
-            </h2>
-            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
-              Đơn vị thực tập: <strong className="text-white">{PROJECT_INFO.company}</strong> · Thương hiệu{' '}
-              <strong className="text-white">{PROJECT_INFO.brand}</strong> · Thời gian: {PROJECT_INFO.duration} ({PROJECT_INFO.period}).
-            </p>
-
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <button
-                type="button"
-                onClick={() => onNavigate('overview')}
-                className="inline-flex items-center gap-2.5 rounded-xl bg-orange-500 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-orange-500/20 transition-all hover:bg-orange-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300 whitespace-nowrap"
-              >
-                Khám phá báo cáo
-                <ArrowRight className="h-4 w-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('workflow-make')}
-                className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/5 px-5 py-3.5 text-sm font-medium text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 whitespace-nowrap"
-              >
-                Xem demo Make AI
-              </button>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 gap-4 border-t border-white/10 pt-6 sm:grid-cols-3 text-xs">
-            <div>
-              <div className="text-slate-400">Sinh viên · MSSV</div>
-              <div className="mt-1 font-display text-sm font-semibold text-white">
-                {PROJECT_INFO.student}
-              </div>
-              <div className="font-mono text-slate-400 tabular-nums">{PROJECT_INFO.studentId}</div>
-            </div>
-            <div>
-              <div className="text-slate-400">Giảng viên hướng dẫn</div>
-              <div className="mt-1 font-display text-sm font-semibold text-white">
-                {PROJECT_INFO.mentorFaculty}
-              </div>
-              <div className="text-slate-400">{PROJECT_INFO.classCode}</div>
-            </div>
-            <div>
-              <div className="text-slate-400">Người hướng dẫn DN</div>
-              <div className="mt-1 font-display text-sm font-semibold text-white">
-                {PROJECT_INFO.mentorCompany}
-              </div>
-              <div className="text-slate-400">{PROJECT_INFO.company}</div>
-            </div>
-          </div>
-        </div>
-
-        {/* Real visual preview */}
-        <div className="flex flex-col justify-center lg:col-span-5">
-          <div className="overflow-hidden rounded-2xl border border-white/15 bg-slate-900/70 p-3 shadow-2xl backdrop-blur-sm">
-            <button
-              type="button"
-              onClick={() =>
-                onZoom({
-                  src: '/assets/report/post-thanh-duong-tuyet.jpg',
-                  title: 'Bài đăng thực tế trên Fanpage LED Hiệp Tân',
-                  caption: 'Hình 44 – Sản phẩm kết hợp nội dung AI đã hiệu chỉnh và thiết kế hình ảnh (tr. 56)',
-                })
-              }
-              className="group relative block aspect-[4/3] w-full overflow-hidden rounded-xl bg-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400"
-            >
+      <div className="relative z-10 flex flex-col gap-10">
+        {/* Institutional logos */}
+        <div className="flex flex-wrap items-center justify-between gap-6 border-b border-slate-200 pb-6">
+          <div className="flex items-center gap-4">
+            <div className="rounded-xl border border-slate-200 bg-white px-3.5 py-2 shadow-xs">
               <img
-                src="/assets/report/post-thanh-duong-tuyet.jpg"
-                alt="Bài đăng LED Hiệp Tân thực tế"
-                className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+                src="/assets/report/hsu-logo.png"
+                alt="Logo Trường Đại học Hoa Sen"
+                className="h-9 w-auto object-contain sm:h-10"
               />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-transparent p-4 text-left">
-                <div className="text-[11px] font-medium text-orange-300">
-                  Minh chứng triển khai thực tế
-                </div>
-                <div className="mt-0.5 font-display text-sm font-semibold text-white">
-                  Fanpage LED Hiệp Tân · Hình 44
-                </div>
-              </div>
-            </button>
+            </div>
+            <div className="hidden h-8 w-px bg-slate-200 sm:block" />
+            <div className="rounded-xl border border-slate-200 bg-white px-3.5 py-1.5 shadow-xs">
+              <img
+                src="/assets/report/led-hiep-tan-logo.png"
+                alt="Logo thương hiệu LED Hiệp Tân"
+                className="h-9 w-auto object-contain sm:h-10"
+              />
+            </div>
+          </div>
+          <div className="text-xs font-semibold text-slate-600">
+            {PROJECT_INFO.university} · {PROJECT_INFO.faculty}
+          </div>
+        </div>
 
-            <div className="mt-3 grid grid-cols-3 divide-x divide-white/10 pt-1 text-center">
-              <div className="px-2 py-2">
-                <div className="font-mono text-xl font-semibold text-orange-400 tabular-nums">15</div>
-                <div className="text-[11px] text-slate-300">Tuần thực tập</div>
+        {/* Main split hero */}
+        <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12">
+          <div className="flex flex-col justify-between gap-8 lg:col-span-7">
+            <div>
+              <p className="text-xs font-bold tracking-wider text-orange-600 uppercase">
+                Ngành {PROJECT_INFO.major} · {PROJECT_INFO.semester}
+              </p>
+              <h1 className="mt-3 font-display text-4xl font-extrabold leading-[1.12] tracking-tight text-navy-900 sm:text-5xl">
+                {PROJECT_INFO.appName}
+              </h1>
+              <h2 className="mt-4 font-display text-xl font-semibold leading-snug text-blue-800 sm:text-2xl [text-wrap:balance]">
+                {PROJECT_INFO.title}
+              </h2>
+              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
+                Đơn vị thực tập: <strong className="text-slate-900">{PROJECT_INFO.company}</strong> · Thương hiệu{' '}
+                <strong className="text-slate-900">{PROJECT_INFO.brand}</strong> · Thời gian: {PROJECT_INFO.duration} ({PROJECT_INFO.period}).
+              </p>
+
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('overview')}
+                  className="inline-flex items-center gap-2.5 rounded-xl bg-orange-500 px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-orange-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 whitespace-nowrap"
+                >
+                  Khám phá báo cáo
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('workflow-make')}
+                  className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3.5 text-sm font-semibold text-navy-900 transition-colors hover:border-blue-400 hover:bg-blue-50/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 whitespace-nowrap"
+                >
+                  Xem demo Make AI
+                </button>
               </div>
-              <div className="px-2 py-2">
-                <div className="font-mono text-xl font-semibold text-sky-400 tabular-nums">30</div>
-                <div className="text-[11px] text-slate-300">Bài thử nghiệm</div>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 border-t border-slate-200 pt-6 sm:grid-cols-3 text-xs">
+              <div>
+                <div className="font-medium text-slate-500">Sinh viên · MSSV</div>
+                <div className="mt-1 font-display text-sm font-bold text-slate-900">
+                  {PROJECT_INFO.student}
+                </div>
+                <div className="font-mono text-slate-600 tabular-nums">{PROJECT_INFO.studentId}</div>
               </div>
-              <div className="px-2 py-2">
-                <div className="font-mono text-xl font-semibold text-emerald-400 tabular-nums">16</div>
-                <div className="text-[11px] text-slate-300">Bài & hình duyệt</div>
+              <div>
+                <div className="font-medium text-slate-500">Giảng viên hướng dẫn</div>
+                <div className="mt-1 font-display text-sm font-bold text-slate-900">
+                  {PROJECT_INFO.mentorFaculty}
+                </div>
+                <div className="text-slate-600">{PROJECT_INFO.classCode}</div>
+              </div>
+              <div>
+                <div className="font-medium text-slate-500">Người hướng dẫn DN</div>
+                <div className="mt-1 font-display text-sm font-bold text-slate-900">
+                  {PROJECT_INFO.mentorCompany}
+                </div>
+                <div className="text-slate-600">{PROJECT_INFO.company}</div>
+              </div>
+            </div>
+          </div>
+
+          {/* Real visual preview */}
+          <div className="flex flex-col justify-center lg:col-span-5">
+            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50/80 p-3 shadow-sm">
+              <button
+                type="button"
+                onClick={() =>
+                  onZoom({
+                    src: '/assets/report/post-thanh-duong-tuyet.jpg',
+                    title: 'Bài đăng thực tế trên Fanpage LED Hiệp Tân',
+                    caption: 'Hình 44 – Sản phẩm kết hợp nội dung AI đã hiệu chỉnh và thiết kế hình ảnh (tr. 56)',
+                  })
+                }
+                className="group relative block aspect-[4/3] w-full overflow-hidden rounded-xl border border-slate-200 bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500"
+              >
+                <img
+                  src="/assets/report/post-thanh-duong-tuyet.jpg"
+                  alt="Bài đăng LED Hiệp Tân thực tế"
+                  className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+                />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/85 via-slate-950/35 to-transparent p-4 text-left">
+                  <div className="text-[11px] font-medium text-orange-300">
+                    Minh chứng triển khai thực tế
+                  </div>
+                  <div className="mt-0.5 font-display text-sm font-semibold text-white">
+                    Fanpage LED Hiệp Tân · Hình 44
+                  </div>
+                </div>
+              </button>
+
+              <div className="mt-3 grid grid-cols-3 divide-x divide-slate-200 rounded-xl border border-slate-200 bg-white py-2 text-center">
+                <div className="px-2 py-1.5">
+                  <div className="font-mono text-xl font-bold text-orange-600 tabular-nums">15</div>
+                  <div className="text-[11px] font-medium text-slate-600">Tuần thực tập</div>
+                </div>
+                <div className="px-2 py-1.5">
+                  <div className="font-mono text-xl font-bold text-blue-700 tabular-nums">30</div>
+                  <div className="text-[11px] font-medium text-slate-600">Bài thử nghiệm</div>
+                </div>
+                <div className="px-2 py-1.5">
+                  <div className="font-mono text-xl font-bold text-emerald-700 tabular-nums">16</div>
+                  <div className="text-[11px] font-medium text-slate-600">Bài &amp; hình duyệt</div>
+                </div>
               </div>
             </div>
           </div>
