@@ -542,7 +542,7 @@ export const REJECTION_TABLE_6 = [
     stt: 1,
     group: 'Email không được phê duyệt không ghi rõ lý do',
     count: 14,
-    codes: 'BV09, BV17, BV18, BV20–BV30',
+    codes: 'BV09, BV18, BV19, BV20–BV30',
     note: 'Email phản hồi thể hiện kết quả từ chối nhưng không nêu cụ thể nguyên nhân.',
   },
 ];

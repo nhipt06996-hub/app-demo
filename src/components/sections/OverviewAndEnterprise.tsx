@@ -344,7 +344,7 @@ export const CompanyOverviewView: React.FC<SectionProps> = ({ onZoom }) => {
 
       {/* Compact identity card */}
       <div className="mb-8 grid grid-cols-1 gap-6 rounded-2xl border border-slate-200 bg-white p-6 lg:grid-cols-12 lg:items-center">
-        <div className="flex flex-col items-start gap-2 lg:col-span-3">
+        <div className="flex flex-col items-center justify-center gap-2 lg:col-span-3">
           <button
             type="button"
             onClick={() =>
@@ -362,7 +362,9 @@ export const CompanyOverviewView: React.FC<SectionProps> = ({ onZoom }) => {
               className="h-20 w-auto object-contain"
             />
           </button>
-          <span className="text-[11px] text-slate-500">MST: {PROJECT_INFO.taxId}</span>
+          <span className="text-center text-[11px] font-medium text-slate-500 tabular-nums">
+            MST: {PROJECT_INFO.taxId}
+          </span>
         </div>
 
         <div className="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2 lg:col-span-9">
