@@ -468,7 +468,7 @@ export const WorkflowEmailView: React.FC<SectionProps> = ({ onZoom, onNavigate }
               }`}
             >
               <CheckCircle2 className="h-4 w-4 shrink-0" />
-              <span>ĐÃ DUYỆT → Đã duyệt</span>
+              <span>ĐÃ DUYỆT</span>
             </button>
             <button
               type="button"
@@ -483,7 +483,7 @@ export const WorkflowEmailView: React.FC<SectionProps> = ({ onZoom, onNavigate }
               }`}
             >
               <XCircle className="h-4 w-4 shrink-0" />
-              <span>TỪ CHỐI → Từ chối</span>
+              <span>KHÔNG DUYỆT</span>
             </button>
           </div>
         </div>
@@ -499,7 +499,6 @@ export const WorkflowEmailView: React.FC<SectionProps> = ({ onZoom, onNavigate }
               TỪ CHỐI [Mã bài]
             </code>
           </div>
-          <span className="text-slate-500">Ví dụ: ĐÃ DUYỆT BV07</span>
         </div>
       </div>
 
@@ -517,9 +516,28 @@ export const WorkflowEmailView: React.FC<SectionProps> = ({ onZoom, onNavigate }
             {current.keyConfig}
           </div>
           <ZoomableImage
-            src={current.image}
-            alt={current.figLabel}
-            caption={current.figLabel}
+            key={selectedStep === 5 ? `step5-${branch}` : `step-${current.step}`}
+            src={
+              selectedStep === 5
+                ? branch === 'approved'
+                  ? '/assets/aistudio/image_2cc77c47.png'
+                  : '/assets/aistudio/image_10d4642d.png'
+                : current.image
+            }
+            alt={
+              selectedStep === 5
+                ? branch === 'approved'
+                  ? 'Cập nhật trạng thái ĐÃ DUYỆT trên Google Sheets'
+                  : 'Cập nhật trạng thái KHÔNG DUYỆT trên Google Sheets'
+                : current.figLabel
+            }
+            caption={
+              selectedStep === 5
+                ? branch === 'approved'
+                  ? 'Lịch sử bài viết – Trạng thái ĐÃ DUYỆT sau khi Update a Row'
+                  : 'Lịch sử bài viết – Trạng thái KHÔNG DUYỆT sau khi Update a Row'
+                : current.figLabel
+            }
             aspectClass="aspect-[16/10]"
             onZoom={onZoom}
           />

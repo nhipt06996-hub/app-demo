@@ -85,12 +85,9 @@ export const HomeView: React.FC<SectionProps> = ({ onNavigate, onZoom }) => (
               <p className="text-xs font-bold tracking-wider text-orange-600 uppercase">
                 Ngành {PROJECT_INFO.major} · {PROJECT_INFO.semester}
               </p>
-              <h1 className="mt-3 font-display text-4xl font-extrabold leading-[1.12] tracking-tight text-navy-900 sm:text-5xl">
-                {PROJECT_INFO.appName}
-              </h1>
-              <h2 className="mt-4 font-display text-xl font-semibold leading-snug text-blue-800 sm:text-2xl [text-wrap:balance]">
+              <h1 className="mt-3 font-display text-3xl font-extrabold leading-[1.18] tracking-tight text-navy-900 sm:text-4xl lg:text-[2.65rem] [text-wrap:balance]">
                 {PROJECT_INFO.title}
-              </h2>
+              </h1>
               <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
                 Đơn vị thực tập: <strong className="text-slate-900">{PROJECT_INFO.company}</strong> · Thương hiệu{' '}
                 <strong className="text-slate-900">{PROJECT_INFO.brand}</strong> · Thời gian: {PROJECT_INFO.duration} ({PROJECT_INFO.period}).
